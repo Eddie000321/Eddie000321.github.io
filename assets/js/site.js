@@ -10,12 +10,12 @@ const featuredCaseStudies = [
     decision:
       "Combined video normalization, KLT optical flow, signal processing, and method consensus, then made quality gates return unmeasurable instead of forcing a rate from weak evidence.",
     verification:
-      "Includes 25 Python tests, a public-release guard, and a one-command deterministic synthetic demo: a 24.0 breaths/min target returned 24.0 (0.0 error, 0.983 quality). Weak evidence still returns unmeasurable.",
+      "Includes 23 Python tests, a public-release guard, and a one-command deterministic synthetic demo: a 24.0 breaths/min target returned 24.0 (0.0 error, 0.983 quality). Weak evidence still returns unmeasurable.",
     limits:
       "Non-diagnostic research prototype. It does not claim clinical accuracy, veterinary validation, or physical-device LiDAR validation.",
     learning:
       "Reliable measurement depends as much on rejecting weak evidence as it does on producing an estimate.",
-    metrics: ["25 Python tests", "Synthetic demo: 0.0 error", "Fail-closed quality gates"],
+    metrics: ["23 Python tests", "Synthetic demo: 0.0 error", "Fail-closed quality gates"],
     stack: ["Python", "OpenCV", "SciPy", "SwiftUI", "AVFoundation", "FFmpeg"],
   },
   {
@@ -29,15 +29,15 @@ const featuredCaseStudies = [
     decision:
       "Built precomputed, client-indexed views and governed review queues; enriched records only when exact source evidence existed and preserved unresolved values as unknown.",
     verification:
-      "The schedule surface maps 334 rooms, reconciles 10.8K events with 25.1K room/date availability rows, and passes 20 tests. Browser publication checks cover 41 payload files across 109 browser files, and the sanitizer is idempotent; categorical lineage keeps 77 upstream gaps and one source mismatch visible.",
+      "The schedule surface covers 505 scheduled rooms, 22.9K events, and 37.9K room/date availability rows while keeping 334 reviewed map regions as a separate evidence boundary. Forty-one focused schedule/map contracts and the full 236-test repository suite pass. The browser publication guard checks 66 payload files across 314 browser-facing files, and categorical lineage keeps 2,097 upstream gaps and one source mismatch visible.",
     limits:
-      "Sanitized aggregate description only. Seventy-seven metadata items remain unresolved rather than guessed; private schedules, ticket text, names, and internal URLs are excluded.",
+      "Sanitized aggregate description only. The 2,097 upstream metadata gaps remain unresolved rather than guessed; private schedules, ticket text, names, and internal URLs are excluded.",
     learning:
       "In operational data, preserving an unknown can be more trustworthy than filling it with a plausible answer; source lineage must travel with every change.",
     metrics: [
-      "334 rooms · 10.8K events",
-      "25.1K availability rows",
-      "20 tests · 41 payload files checked",
+      "505 schedule rooms · 22.9K events",
+      "37.9K rows · 334 reviewed map regions",
+      "236 tests · 41 focused contracts",
     ],
     stack: ["JavaScript", "Cloudflare", "Playwright", "Data validation"],
     links: [{ label: "Sanitized demo", href: "https://youtu.be/Qcq_9weiisU" }],
@@ -51,36 +51,35 @@ const featuredCaseStudies = [
     problem:
       "Interconnected owners, pets, notes, reports, and lab results needed versioned schema changes and safe behavior when related records are deleted.",
     decision:
-      "Modeled lifecycle rules in EF Core, aligned the migration snapshot with restrictive deletion policies, and added an in-memory HTTP owner/pet workflow instead of treating the schema as disconnected CRUD tables.",
+      "Modeled lifecycle rules in EF Core, aligned the migration snapshot with restrictive deletion policies, and separated a dependency-free local HTTP workflow from an environment-gated Npgsql/PostgreSQL contract.",
     verification:
-      "Verification has 23 passing tests; the Release build reports zero warnings and zero errors, the migration model has no pending drift, and the NuGet audit reports zero known vulnerabilities.",
+      "CI starts PostgreSQL 16, applies the migrations twice, and passes all 29 tests, including HTTP workflows for owners, pets, notes, and lab results on the real provider. Without a database, 28 tests run locally. The Release build reports zero warnings and zero errors, and the migration model has no pending drift.",
     limits:
-      "Prototype and development evidence only. HTTP tests use EF InMemory, and the alignment migration has not run against an existing PostgreSQL dataset.",
+      "Prototype and development evidence only. The alignment migration has not run against a representative existing PostgreSQL dataset.",
     learning:
       "A domain model includes data lifecycle and deletion policy, not just table shapes and API endpoints.",
-    metrics: ["23 tests", "0 Release warnings/errors", "0 NuGet vulnerabilities"],
+    metrics: ["29 tests", "0 Release warnings/errors", "PostgreSQL 16 in CI"],
     stack: [".NET", "C#", "PostgreSQL", "EF Core", "REST APIs"],
     links: [{ label: "GitHub", href: "https://github.com/Eddie000321/CareFlow" }],
   },
   {
-    id: "docsearch",
-    title: "DocSearch RAG System",
-    type: "AI/search backend",
+    id: "browser-awareness",
+    title: "Browser Tab Awareness",
+    type: "Privacy-first browser tooling",
     summary:
-      "A FastAPI and FAISS document-search MVP that ingests documents and returns ranked evidence with source labels.",
+      "A non-enforcing Chrome, Edge, and Firefox extension that gives threshold-based tab-count awareness without reading tab identity or browsing data.",
     problem:
-      "Uploaded TXT, PDF, and DOCX files needed consistent chunking, indexing, validation, and reviewable answers.",
+      "Enterprise browser guidance needed a consistent cross-browser signal without expanding permissions, collecting tab identity, or taking control away from the user.",
     decision:
-      "Separated loaders, chunking, index lifecycle, and API validation; runtime FAISS indexes and metadata are generated in isolated temporary stores instead of being committed.",
+      "Used count-only thresholds, extension-local state, fixed browser-native help destinations, and least-privilege manifests; device memory is factual context only where an official stable API exists.",
     verification:
-      "Seven deterministic tests verify chunking, bounded uploads, TXT/PDF ingest-to-search flow, page-level evidence attribution, rejection paths, and empty-index behavior; pip-audit reports zero known dependency vulnerabilities.",
+      "A 31-test suite verifies permissions, privacy boundaries, threshold-state restoration, keyboard-visible focus, sender validation, CSP, cross-browser layouts, and no network or dynamic-code paths. Packaging checks reproduce and verify Chrome, Edge, and Firefox archives byte-for-byte.",
     limits:
-      "Applied-search MVP. It does not claim production retrieval quality, multi-tenant security, authentication, or compliance readiness.",
+      "Local release evidence only. Production rollout still requires stable extension identities, vendor signing, staged Windows pilots, rollback ownership, and representative browser-policy validation.",
     learning:
-      "In a search system, ingestion consistency, isolated generated state, and explicit failure boundaries matter as much as answer generation.",
-    metrics: ["7 deterministic tests", "0 dependency vulnerabilities", "Temporary index stores"],
-    stack: ["Python", "FastAPI", "FAISS", "Docker"],
-    links: [{ label: "GitHub", href: "https://github.com/Eddie000321/docSearch" }],
+      "Privacy is an architectural choice: the strongest feature was often the permission or behavior the extension deliberately did not add.",
+    metrics: ["31 tests", "3 deterministic packages", "No tab identity collection"],
+    stack: ["JavaScript", "Manifest V3", "Chrome", "Edge", "Firefox"],
   },
 ];
 
@@ -95,13 +94,84 @@ const projects = [
       "Built a non-diagnostic cat respiration pipeline that normalizes phone video, tracks thorax motion with KLT optical flow, and estimates rate by method consensus.",
       "Implemented fail-closed quality gates that return unmeasurable for weak, moving, or conflicting signals and preserve method estimates for review.",
       "Integrated a SwiftUI/AVFoundation iPhone collector with optional depth metadata and RGB fallback, plus Python waveform and JSON/CSV reports.",
-      "Added 25 Python tests, a public-release guard, and a one-command deterministic synthetic demo where a 24.0 breaths/min target returned 24.0 with 0.0 error and 0.983 quality.",
+      "Added 23 Python tests, a public-release guard, and a one-command deterministic synthetic demo where a 24.0 breaths/min target returned 24.0 with 0.0 error and 0.983 quality.",
     ],
-    metrics: ["25 Python tests", "Synthetic demo: 0.0 error", "Explicit unmeasurable state"],
+    metrics: ["23 Python tests", "Synthetic demo: 0.0 error", "Explicit unmeasurable state"],
     stack: ["Python", "OpenCV", "SciPy", "SwiftUI", "AVFoundation", "FFmpeg"],
     filters: ["Featured", "Computer Vision", "Mobile", "Data", "QA/Testing"],
     privacy:
       "Private research/prototype repository; no public code link or unsupported clinical/LiDAR validation claim.",
+  },
+  {
+    title: "Browser Tab Awareness",
+    category: "Browser Security",
+    featured: true,
+    summary:
+      "Least-privilege Chrome, Edge, and Firefox extension for threshold-based tab-count awareness without browsing-data collection.",
+    bullets: [
+      "Implemented one-notice-per-threshold behavior at 20, 30, and 40 tabs, cycle reset, two-hour snooze, and a persistent count badge without closing or ranking tabs.",
+      "Kept tab titles, URLs, history, page content, telemetry, remote code, and network requests outside the permission and runtime boundary.",
+      "Added 31 tests for thresholds, service-worker state restoration, keyboard-visible focus, sender validation, CSP, fixed destinations, privacy declarations, and browser-specific memory behavior.",
+      "Built and verified deterministic Chrome, Edge, and Firefox packages with exact archive-content and checksum validation.",
+    ],
+    metrics: ["31 tests", "3 deterministic packages", "No tab identity collection"],
+    stack: ["JavaScript", "Manifest V3", "Chrome", "Edge", "Firefox"],
+    filters: ["Featured", "Security", "Automation", "Browser Automation", "QA/Testing"],
+    privacy:
+      "No browsing history, tab identity, telemetry, remote code, or automatic user action; production signing and pilot rollout remain separate release gates.",
+  },
+  {
+    title: "TFT Lens",
+    category: "Computer Vision",
+    summary:
+      "macOS external-observation assistant that connects ScreenCaptureKit frames to OCR, probability, and explainable state estimates.",
+    bullets: [
+      "Built a SwiftUI macOS app that recognizes native, PlayCover, and QuickTime mirror windows and normalizes captured frames across resolutions.",
+      "Separated observed, inferred, and unobserved game state so unverified board classifications are never displayed as direct observations.",
+      "Added OCR, two-frame preparation-state stabilization, cached multi-provider metadata, reroll probability, and explainable combat/damage estimates.",
+      "Verified 53 Swift tests with zero failures and one explicitly skipped live-capture case.",
+    ],
+    metrics: ["53 Swift tests", "3 capture surfaces", "1 live-capture test skipped"],
+    stack: ["Swift", "SwiftUI", "ScreenCaptureKit", "Vision", "OCR"],
+    filters: ["Computer Vision", "Mobile", "Data", "QA/Testing"],
+    privacy:
+      "External screen observation and local calculations only; no game memory, packets, internal APIs, file monitoring, or automated input. Real 3D board recognition still needs captured-screen validation.",
+  },
+  {
+    title: "Personal Windows Ad Analyzer",
+    category: "Security",
+    summary:
+      "Read-only, resource-bounded package analyzer for reviewing ad-related endpoints in Windows app bundles and producing scoped candidate rules.",
+    bullets: [
+      "Implemented read-only extraction paths for Electron ASAR, Overwolf OPK, installer bundles, single files, and unpacked directories.",
+      "Used an iterative directory stack, file-count/byte caps, symlink skipping, Map-based deduplication, and binary-search line lookup to keep scans bounded and evidence traceable.",
+      "Removed URL usernames, passwords, queries, and fragments before report storage so likely credentials and tokens do not survive analysis.",
+      "Kept every rule in review-required state and limited app-specific rules instead of blocking broad service domains.",
+      "Added seven tests plus JavaScript syntax and evidence-to-rule validation; all 19 active rules have direct static-report evidence.",
+    ],
+    metrics: ["7 tests", "19 evidence-backed rules", "Read-only and bounded"],
+    stack: ["Node.js", "Static analysis", "AdGuard rules", "Windows packages"],
+    filters: ["Security", "Automation", "QA/Testing"],
+    privacy:
+      "Personal research only; no premium-feature bypass, signature defeat, certificate-pinning bypass, automatic rule application, or redistribution of third-party code.",
+  },
+  {
+    title: "ggLeap Booking Rule Checker",
+    category: "Operations",
+    summary:
+      "Manifest V3 extension that checks booking-duration, overlap, device, and operating-hour rules from the current ggLeap Bookings tab.",
+    bullets: [
+      "Reads the actual CUSTOMER user value from booking details instead of trusting the visible booking label.",
+      "Extracted a DOM-free rule engine that groups verified customers with Maps, merges intervals in O(n log n), and reports explainable pairwise conflicts.",
+      "Allows back-to-back reservations at exact policy limits while flagging overlap, multiple seats, daily limits, unknown devices, and out-of-hours use.",
+      "Keeps scan cache in memory only, reopens editable future bookings, and treats unresolved CUSTOMER records as an incomplete scan.",
+      "Added seven policy tests and two fake-page integration tests from booking-grid DOM discovery through rule evaluation; the fixture exposed and fixed PS5-style device-name parsing.",
+    ],
+    metrics: ["9 network-free tests", "8 policy checks", "Memory-only cache"],
+    stack: ["JavaScript", "Chrome Extension", "Manifest V3", "DOM workflows"],
+    filters: ["Operations", "Automation", "Browser Automation"],
+    privacy:
+      "Uses the CUSTOMER user identifier and non-contact booking context only; phone numbers and email addresses are intentionally excluded.",
   },
   {
     title: "Campus Schedule Operations Dashboard",
@@ -110,13 +180,13 @@ const projects = [
     summary:
       "Room and lab availability dashboard for lookup, exports, comparison, and work planning.",
     bullets: [
-      "Created a campus schedule dashboard for room/lab availability, lookup, exports, and work planning across 334 mapped rooms, 10.8K events, and 25.1K room/date availability rows.",
-      "Added timetable, map, Excel, and PDF exports that turn 25.1K rows into room/date and staff planning outputs.",
+      "Created a campus schedule dashboard for lookup, exports, and work planning across 505 scheduled rooms, 22.9K events, and 37.9K room/date availability rows, with 334 separately reviewed map regions.",
+      "Added timetable, map, Excel, and PDF exports that turn 37.9K rows into room/date and staff planning outputs.",
       "Designed a static Cloudflare app with precomputed JSON snapshots and client-side indexes for search, filters, comparison, and exports.",
       "Added Playwright PDF export that opens encoded timetable views, waits for render, and generates evidence bundles.",
-      "Added 20 network-free checks for source lineage, evidence enrichment, status labels, and privacy/source-mirror validation.",
+      "Passed 41 focused schedule/map contracts and the full 236-test repository suite while preserving 2,097 upstream metadata gaps and one source mismatch.",
     ],
-    metrics: ["334 rooms · 10.8K events", "25.1K rows", "20 tests"],
+    metrics: ["505 rooms · 22.9K events", "37.9K rows · 334 map regions", "236 tests · 41 focused"],
     stack: ["JavaScript", "Cloudflare Pages", "Workers KV", "Playwright"],
     filters: ["Featured", "Operations", "Data", "Automation", "Cloud"],
     links: [{ label: "Sanitized demo", href: "https://youtu.be/Qcq_9weiisU" }],
@@ -147,13 +217,31 @@ const projects = [
     bullets: [
       "Implemented a .NET 9/PostgreSQL backend for a veterinary EMR, managing owners, pets, clinical notes, lab reports, and lab results through documented REST APIs.",
       "Modeled the medical-record domain with Entity Framework Core and Fluent API migrations to keep schema changes versioned and reproducible.",
-      "Generated large development seeds for the veterinary EMR, including ~20K owners, ~24K pets, and historical note/lab records for testing.",
-      "Added request logging, health/metrics checks, and 23 tests covering age logic, deletion guards, an in-memory HTTP workflow, and migration consistency; CI applies the full migration chain to clean PostgreSQL 16.",
+      "Wrote a bulk seed generator for large test databases: 20,000 owners, about 24,000 pets, and several years of clinical notes and lab results.",
+      "Added structured request logging, 28 always-on tests, and an environment-gated Npgsql HTTP contract; CI applies the full migration chain to a clean PostgreSQL 16 before running it.",
     ],
-    metrics: ["23 tests", "~20K owners", "~24K pets"],
+    metrics: ["30 REST endpoints", "29 tests", "PostgreSQL 16 in CI"],
     stack: [".NET", "C#", "PostgreSQL", "EF Core"],
     filters: ["Featured", "Backend", "Database", "QA/Testing"],
     privacy: "Prototype/development evidence only; no production clinical compliance claim.",
+  },
+  {
+    title: "VetChart",
+    category: "Full-Stack",
+    summary:
+      "Veterinary EMR prototype with React screens, an Express API, optional PostgreSQL storage, and a guarded demo mode.",
+    bullets: [
+      "Built React/TypeScript screens and an Express API for owners, patients, appointments, medical records, and billing, running on in-memory demo data or Prisma/PostgreSQL.",
+      "Checked clinic roles on every write route: only veterinarians write medical records, and only administrators delete owners, patients, or bills.",
+      "Numbered bills from a PostgreSQL sequence so numbers stay unique after deletions and during simultaneous requests.",
+      "Kept shared demos read-only by default and refused to delete owners or patients that other records still depend on.",
+      "Added 77 interface and server tests, including runs of the real API signed in as administrator, veterinarian, and staff.",
+    ],
+    metrics: ["77 tests", "Role-checked writes", "Read-only shared demo"],
+    stack: ["React", "TypeScript", "Express", "Prisma", "PostgreSQL"],
+    filters: ["Full-Stack", "Backend", "Database", "QA/Testing"],
+    links: [{ label: "GitHub", href: "https://github.com/Eddie000321/vet-chart" }],
+    privacy: "Prototype with fictional data; no clinical use or compliance claim.",
   },
   {
     title: "TTC Delay Insights",
@@ -163,32 +251,15 @@ const projects = [
       "Transit delay analytics project with normalized public datasets, PostgreSQL reporting, API views, and charts.",
     bullets: [
       "Normalized Excel/CSV transit data, loaded PostgreSQL, and exposed TTC delay results through FastAPI/React chart views.",
-      "Loaded ~410K bus, subway, and streetcar delay records into PostgreSQL for trend analysis and SQL reporting.",
+      "Loaded ~1.01M bus, subway, and streetcar delay records from 2014 to July 2025 into PostgreSQL for trend analysis and SQL reporting.",
       "Designed PostgreSQL views, monthly counts, and CTE queries for validation, normalization, route trends, and quality checks.",
-      "Added five network-free ETL tests for reviewed snapshots, deterministic reruns, standard columns, durations, and source provenance.",
+      "Added eight network-free ETL tests for reviewed snapshots, deterministic reruns, monthly workbook sheets, standard columns, durations, and source provenance.",
     ],
-    metrics: ["~410K records", "5 ETL tests", "Public data"],
+    metrics: ["~1.01M records", "8 ETL tests", "Mode-scoped code dictionary"],
     stack: ["Python", "PostgreSQL", "FastAPI", "React"],
     filters: ["Featured", "Data", "Database", "Backend"],
     links: [{ label: "GitHub", href: "https://github.com/Eddie000321/ttc-delay-insights" }],
     privacy: "Public-data project; no private records included.",
-  },
-  {
-    title: "DocSearch RAG System",
-    category: "AI/Search",
-    featured: true,
-    summary:
-      "Document-search MVP that chunks TXT/PDF/DOCX uploads and returns ranked evidence with source labels.",
-    bullets: [
-      "Created a FastAPI/FAISS search MVP that ingests TXT/PDF/DOCX files, chunks content, and returns ranked evidence with source labels.",
-      "Implemented document loaders, chunking, index lifecycle, and API responses so uploads could be searched and cited consistently.",
-      "Added file validation, 10 MB limits, PDF caps, seven deterministic tests, Docker packaging, and clean-install CI with warnings treated as errors.",
-    ],
-    metrics: ["7 deterministic tests", "TXT/PDF/DOCX", "10 MB limits"],
-    stack: ["Python", "FastAPI", "FAISS", "Docker"],
-    filters: ["Featured", "AI/Search", "Backend", "QA/Testing"],
-    links: [{ label: "GitHub", href: "https://github.com/Eddie000321/docSearch" }],
-    privacy: "Applied search MVP; no production AI quality claim.",
   },
   {
     title: "OCR Asset Tag Automation",
@@ -197,26 +268,14 @@ const projects = [
       "Local OCR workflow that pairs field photos and creates reviewable Excel/HTML outputs.",
     bullets: [
       "Created local OCR automation that pairs field photos, extracts Asset/Service Tag values, and generates Excel/HTML review outputs.",
+      "Staged barcode, Data Matrix, base-36 Express Code, and label-anchored OCR paths; role-scoped Map keys prevent false duplicate flags across asset and service fields.",
       "Processed 80 images across 40 photo pairs, measuring exact matches for 35/40 (87.5%) service tags and 33/40 (82.5%) asset tags.",
+      "Added nine offline tests for file signatures, base-36 conversion, candidate scoring, role-scoped duplicates, pairing, and workbook shaping.",
     ],
-    metrics: ["80 images", "40 photo pairs", "87.5% service tag exact matches"],
+    metrics: ["80 images · 40 pairs", "9 offline tests", "87.5% service tag exact matches"],
     stack: ["OCR", "Excel", "HTML review outputs"],
     filters: ["Operations", "Automation", "QA/Testing", "Data"],
     privacy: "Asset photos, serial values, service tags, and private workbooks are excluded.",
-  },
-  {
-    title: "ServiceNow Offboarding Automation Extension",
-    category: "Automation",
-    summary:
-      "Chrome/Edge extension that turns cross-system offboarding lookup into review-ready outputs.",
-    bullets: [
-      "Created a Chrome/Edge extension for ServiceNow/KACE offboarding, turning manual lookup into review-ready notes, manager emails, and Excel rows.",
-      "Generated reusable notes, email templates, and Excel rows so operators could review outputs instead of retyping the workflow.",
-    ],
-    metrics: ["Review-ready notes", "Email templates", "Excel rows"],
-    stack: ["Chrome Extension", "ServiceNow", "KACE", "JavaScript"],
-    filters: ["Operations", "Automation", "Browser Automation", "QA/Testing"],
-    privacy: "Internal hostnames, real asset data, and private workflow details are excluded.",
   },
   {
     title: "Barcode Asset Validation Worksheet",
@@ -261,12 +320,12 @@ const projects = [
     summary:
       "Operations dashboard and worker architecture for support lookup, reconciliation, logs, and debugging.",
     bullets: [
-      "Created an operations dashboard to reduce support lookup friction across 334 mapped rooms, 10.8K schedule events, and 25.1K room/date availability rows verified by a 20-test schedule contract.",
+      "Created an operations dashboard to reduce support lookup friction across 505 scheduled rooms, 22.9K events, and 37.9K room/date availability rows while keeping 334 reviewed map regions separate.",
       "Designed local API/worker flows that separated live snapshots, archives, session history, and access events under API budget limits.",
       "Added booking archives, display caching, API logs, and history ledgers for investigation, replay, and debugging.",
       "Added access-event reconciliation across reservation, entry, and usage signals to classify support states.",
     ],
-    metrics: ["334 rooms · 10.8K events", "25.1K rows", "20-test contract"],
+    metrics: ["505 rooms · 22.9K events", "37.9K rows · 334 map regions", "41 focused contracts"],
     stack: ["Local API", "Workers", "Dashboards"],
     filters: ["Operations", "Backend", "Data", "QA/Testing"],
     privacy: "Internal sources, URLs, sample data, screenshots, and operational identifiers are excluded.",
@@ -277,10 +336,12 @@ const projects = [
     summary:
       "Offline browser utility for prompt-aware Cisco reset and recovery steps in networking lab workflows.",
     bullets: [
-      "Created a browser recovery tool using the Web Serial API to automate Cisco reset/recovery steps in networking lab workflows.",
-      "Reduced router recovery effort by ~60% with prompt-aware serial commands in an offline browser utility.",
+      "Created an offline Web Serial tool that models Cisco reset/recovery as one guarded procedure at a time instead of a free-form command macro.",
+      "Serialized writes, bounded receive buffers, cancelled pending waits on disconnect, and paused long boot timers without resending destructive commands.",
+      "Required postcondition checks before save/reload and preserved operator cancellation as a first-class state.",
+      "Verified 27/27 runtime regressions—including fake serial connect, failed-open recovery, and reconnect—plus six procedure/source compliance checks; measured classroom use reduced router recovery effort by ~60%.",
     ],
-    metrics: ["~60% less recovery effort"],
+    metrics: ["27/27 runtime regressions", "6 compliance checks", "~60% less recovery effort"],
     stack: ["Web Serial API", "Browser APIs", "JavaScript"],
     filters: ["Operations", "Automation", "IT Operations", "QA/Testing"],
     privacy: "Internal network details are excluded; not presented as telecom design experience.",
@@ -307,10 +368,10 @@ const projects = [
     bullets: [
       "Implemented a Flask/SQLite app that collects Express Entry draw data and shows trend dashboards and score comparison views.",
       "Separated the checksum-pinned historical bootstrap from the authenticated live-refresh path for repeatable cutoff, score-trend, and applicant-view dashboards.",
-      "Created Chart.js views for draw cadence, program mix, cutoff trends, invitations, and personal score comparison.",
-      "Added 61 offline tests plus blocking schema, duplicate, null-rate, row-count, freshness, and checksum contracts; empty deployments bootstrap from 426 official IRCC historical draw records while authenticated live refresh remains separate.",
+      "Created Chart.js views for draw cadence, program mix, per-program cutoff trends, invitations, and personal score comparison, merging the names IRCC changes between category versions.",
+      "Added 67 offline tests plus blocking schema, duplicate, null-rate, row-count, freshness, and checksum contracts; empty deployments bootstrap from 426 official IRCC historical draw records while authenticated live refresh remains separate.",
     ],
-    metrics: ["61 offline tests", "426 official IRCC records", "Checksum-pinned fallback"],
+    metrics: ["67 offline tests", "426 official IRCC records", "Checksum-pinned fallback"],
     stack: ["Python", "Flask", "SQLite", "Chart.js"],
     filters: ["Data", "Backend", "Full-Stack"],
     links: [{ label: "GitHub", href: "https://github.com/Eddie000321/expressEntryService" }],
@@ -324,7 +385,7 @@ const projects = [
     bullets: [
       "Created an Oracle/Express airline booking prototype for flight search, seat selection, booking, PNR lookup, seat changes, and cancellation.",
       "Designed a relational booking schema with stored procedures, triggers, indexes, and audit behavior for routes, flights, seats, and tickets.",
-      "Implemented services that validate inputs, enforce seat availability, calculate fares, and coordinate transactional writes.",
+      "Implemented services that validate inputs, allow one active ticket per seat even for simultaneous bookings, calculate fares, and coordinate transactional writes.",
     ],
     metrics: ["PL/SQL", "Triggers", "Transactional writes"],
     stack: ["Oracle", "PL/SQL", "Express", "SQL"],
@@ -345,6 +406,26 @@ const projects = [
     stack: ["PostgreSQL", "SQL", "Makefile"],
     filters: ["Database", "Backend", "QA/Testing"],
     privacy: "Lab evidence only; not presented as production data-platform ownership.",
+  },
+  {
+    title: "SQL Dojo",
+    category: "Database",
+    summary:
+      "Korean/English SQL and database-internals learning app that runs real PostgreSQL inside the browser.",
+    bullets: [
+      "Runs PostgreSQL in a web worker through PGlite, so practice needs no installation, account, or application backend.",
+      "Covers six learning tracks and 36 beginner problems with automatic grading, a dated study plan, and spaced review.",
+      "Added seven simulators for B+ trees, buffer pools, external sorting, hashing, serializability, ARIES recovery, and join cost.",
+      "Published it on GitHub Pages; study progress stays in the visitor's browser and can be exported and imported.",
+    ],
+    metrics: ["Live in the browser", "36 beginner problems", "7 database simulators"],
+    stack: ["JavaScript", "PostgreSQL", "PGlite", "WebAssembly"],
+    filters: ["Database", "Full-Stack", "Data"],
+    links: [
+      { label: "Live app", href: "https://eddie000321.github.io/sql-dojo/" },
+      { label: "GitHub", href: "https://github.com/Eddie000321/sql-dojo" },
+    ],
+    privacy: "Fictional shop data only; no account or server-side storage.",
   },
   {
     title: "Resume Match Dashboard Prototype",
@@ -384,26 +465,14 @@ const projects = [
       "Document pipeline that converts EPUB/PDF texts into bilingual outputs with traceable units and QA review.",
     bullets: [
       "Designed a document pipeline that converts EPUB/PDF texts into bilingual outputs while preserving order, chapters, tables, captions, code, and source traceability.",
-      "Split books into traceable translation units with resumable processing and QA outputs for easier review.",
+      "Split books into stable block IDs and traceable translation units, then used JSONL checkpoints so interrupted provider calls resume without retranslating completed work.",
+      "Balanced paragraph context against character and UTF-8 byte limits with semantic-boundary chunking, bounded retries, dry-run request estimates, and QA outputs.",
+      "Verified 12 canonical pipeline/adapter contracts plus six Papago provider tests; the adapter preserves stable paths, blocks credentials in process arguments, and keeps resume behavior network-free.",
     ],
-    metrics: ["Traceable units", "Resumable processing", "QA outputs"],
+    metrics: ["12 pipeline + 6 provider tests", "Stable block IDs", "Resumable JSONL"],
     stack: ["Python", "EPUB/PDF", "QA"],
     filters: ["AI/Search", "Data", "Automation", "QA/Testing"],
     privacy: "Private source texts and API credentials are excluded.",
-  },
-  {
-    title: "EPUB Translation Pipeline",
-    category: "AI/Search",
-    summary:
-      "EPUB translation workflow with block extraction, JSONL state, retry handling, and translated EPUB rendering.",
-    bullets: [
-      "Created an EPUB translation pipeline that extracts block units, uses Papago API, resumes from JSONL state, and renders translated EPUBs.",
-      "Implemented chunk splitting, retries, and per-book summaries to make long translation jobs traceable.",
-    ],
-    metrics: ["JSONL state", "Retries", "Per-book summaries"],
-    stack: ["Python", "EPUB", "JSONL", "Papago API"],
-    filters: ["AI/Search", "Data", "Automation", "QA/Testing"],
-    privacy: "Source texts and translation API secrets are excluded.",
   },
   {
     title: "Energy Usage Data Pipeline",
@@ -414,9 +483,10 @@ const projects = [
       "Created a data pipeline for 10 years of monthly Seoul energy data, producing analysis-ready CSV files and summary charts.",
       "Automated ingestion, preprocessing, and visualization so the full analysis reruns with one command.",
       "Separated raw payloads, processed datasets, and reports to make outputs reproducible and easier to validate.",
-      "Added 11 network-free tests for exact raw-to-CSV snapshots, byte-stable reruns, stage order, source labelling, and fail-closed execution.",
+      "Consolidated the legacy assignment entry point into the environment-backed canonical fetcher so credential loading and redaction have one implementation.",
+      "Added 12 network-free tests for exact raw-to-CSV snapshots, byte-stable reruns, stage order, source labelling, fail-closed execution, and secret-free legacy delegation.",
     ],
-    metrics: ["10 years of data", "11 network-free tests"],
+    metrics: ["10 years of data", "12 network-free tests", "Credential regression guard"],
     stack: ["Python", "pandas", "matplotlib", "Public API"],
     filters: ["Data", "Automation", "QA/Testing"],
     privacy: "API keys and private configuration are excluded.",
@@ -427,11 +497,12 @@ const projects = [
     summary:
       "Course-section analysis pipeline that normalizes meetings, detects conflicts, and ranks valid schedules.",
     bullets: [
-      "Created a timetable pipeline that normalized course meetings, detected conflicts, and ranked 72 valid schedule combinations.",
-      "Combined ratings, modality, time windows, and risk tiers into Markdown, CSV, JSON, and SVG reports.",
-      "Added five network-free tests for normalized snapshots, input immutability, byte-stable output, hybrid classification, and multi-page collection.",
+      "Enumerated the Cartesian product of section choices, deduplicated meeting blocks with Sets, rejected interval conflicts, and ranked 72 valid schedule combinations.",
+      "Separated worst-case professor risk, convenience, and online-preference keys; weighted ratings by teaching span and kept missing ratings as explicit red risk.",
+      "Normalized compact and word-based weekdays so Tuesday and Thursday cannot collide through character-set parsing.",
+      "Added 10 network-free tests for collection, deterministic output, day/date/time boundaries, deduplication, weighted quality, risk tiers, and stable tie-breaking.",
     ],
-    metrics: ["72 valid combinations", "5 network-free tests"],
+    metrics: ["72 valid combinations", "10 network-free tests", "Explicit risk tradeoffs"],
     stack: ["Python", "CSV", "JSON", "Reporting"],
     filters: ["Data", "Automation", "QA/Testing"],
     privacy: "Decision-support project; no institutional use claim.",
@@ -452,42 +523,23 @@ const projects = [
     filters: ["Data", "Automation", "Browser Automation", "QA/Testing"],
     privacy: "Personal analysis project; no professional valuation or automotive authority claim.",
   },
-  {
-    title: "Guarded Application Preparation CLI",
-    category: "Automation",
-    summary:
-      "Local CLI that imports candidates, creates application workspaces, and generates tailored resume artifacts with guardrails.",
-    bullets: [
-      "Created a local CLI that imports SQLite candidates, creates application workspaces, and generates tailored resume artifacts from profile data.",
-      "Designed guarded workflow tracking with section audits, upload checks, confirmation capture, and status sync before submission.",
-      "Built a no-portal/no-database policy dry run that records seven hard-boundary decisions, rejects secret-like fields, and verifies deterministic replay and tamper-evident SHA-256 traces.",
-    ],
-    metrics: ["7 policy checks", "Deterministic replay", "Tamper evidence"],
-    stack: ["Node.js", "SQLite", "LaTeX", "CLI"],
-    filters: ["Automation", "Backend", "QA/Testing"],
-    privacy: "Describes user-authorized guarded workflow only; secrets and portal credentials are excluded.",
-  },
-  {
-    title: "JobApply Browser Automation Platform",
-    category: "Browser Automation",
-    summary:
-      "Chrome extension and automation platform for job listing classification, workflow tracking, and guarded portal steps.",
-    bullets: [
-      "Implemented a Chrome extension that crawls job listings, classifies opportunities with rules, and tracks Workday application flows.",
-      "Added guarded portal automation, blocker checks, status sync, and fixture tests to keep workflows traceable.",
-    ],
-    metrics: ["Crawler", "Blocker checks", "Fixture tests"],
-    stack: ["Chrome Extension", "TypeScript", "Workday flows"],
-    filters: ["Automation", "Browser Automation", "QA/Testing", "Full-Stack"],
-    privacy: "No credential storage, unguarded submission, or unsupported portal claims.",
-  },
 ];
 
 const projectGroups = [
   {
     title: "Applied Computer Vision & Mobile",
     description: "Quality-aware video/signal processing paired with a focused iPhone collection workflow.",
-    projects: ["Cat Respiration Lab"],
+    projects: ["Cat Respiration Lab", "TFT Lens"],
+  },
+  {
+    title: "Browser Privacy & Local Security",
+    description:
+      "Least-privilege extensions and read-only analyzers that make collection, permissions, and user-control boundaries explicit.",
+    projects: [
+      "Browser Tab Awareness",
+      "Personal Windows Ad Analyzer",
+      "ggLeap Booking Rule Checker",
+    ],
   },
   {
     title: "Operations Dashboards",
@@ -502,10 +554,9 @@ const projectGroups = [
     title: "Browser Automation",
     description: "Chrome/Edge, Playwright, and browser utilities used where manual lookup was the bottleneck.",
     projects: [
-      "ServiceNow Offboarding Automation Extension",
-      "JobApply Browser Automation Platform",
       "Used-Car Evaluation Pipeline",
       "Web Serial Recovery Tool",
+      "ggLeap Booking Rule Checker",
     ],
   },
   {
@@ -521,15 +572,13 @@ const projectGroups = [
   {
     title: "Backend/API Systems",
     description: "REST APIs, domain models, authentication, storage, and reproducible local development.",
-    projects: ["CareFlow", "DocSearch RAG System", "Resume Match Dashboard Prototype"],
+    projects: ["CareFlow", "VetChart", "Express Entry Service", "Resume Match Dashboard Prototype"],
   },
   {
     title: "Document and OCR Tools",
-    description: "Pipelines for document chunking, bilingual outputs, citation search, and field-photo review.",
+    description: "Pipelines for structure-preserving bilingual outputs and field-photo review.",
     projects: [
-      "DocSearch RAG System",
       "Bilingual Document Processing Pipeline",
-      "EPUB Translation Pipeline",
       "OCR Asset Tag Automation",
     ],
   },
@@ -572,7 +621,7 @@ const skills = [
   },
 ];
 
-const filters = ["All", "Vision", "Operations", "Data", "Backend", "Automation"];
+const filters = ["All", "Vision", "Operations", "Data", "Backend", "Automation", "Security"];
 
 const filterAliases = {
   Vision: ["Computer Vision", "Mobile"],
@@ -580,6 +629,7 @@ const filterAliases = {
   Data: ["Data", "Database"],
   Backend: ["Backend", "AI/Search", "Full-Stack"],
   Automation: ["Automation", "Browser Automation"],
+  Security: ["Security", "Browser Security"],
 };
 
 let activeFilter = "All";
@@ -614,7 +664,7 @@ const slugify = (value) =>
 const caseProjectAnchors = {
   "centennial-operations": "campus-schedule-operations-dashboard",
   careflow: "careflow",
-  docsearch: "docsearch-rag-system",
+  "browser-awareness": "browser-tab-awareness",
 };
 
 function renderFeaturedCaseStudies() {

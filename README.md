@@ -24,7 +24,7 @@ text, names, internal URLs, and operational identifiers are excluded.
 - All-light technical editorial design with mineral-white surfaces, pale sage and ice-blue section bands, and restrained olive/blue accents
 - Signal-to-decision visual system carried through section transitions and evidence figures
 - Four evidence-led selected-work stories with explicit decisions and boundaries
-- Searchable, filterable archive containing 26 public-safe project summaries
+- Searchable, filterable archive containing 27 deliberately selected, public-safe project summaries
 - Dense responsive project rows that expand into implementation evidence
 - Six capability groups, experience timeline, resume, and contact links
 - Keyboard focus treatment, reduced-motion support, and mobile navigation
@@ -60,6 +60,19 @@ Then open:
 ```text
 http://localhost:4173
 ```
+
+## Pre-deploy verification
+
+Run the dependency-free preflight before publishing:
+
+```bash
+npm test
+```
+
+It checks JavaScript syntax, 27 unique project cards, four featured cases,
+project-group references, excluded/private project titles, local assets,
+internal anchors, HTTPS project links, opener isolation, machine-specific
+paths, and credential-shaped literals.
 
 ## GitHub Pages
 

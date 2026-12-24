@@ -1219,7 +1219,12 @@ h3 {
   color: var(--ink-muted);
 }
 
-.selected-work .project-link {
+.selected-work .case-row-metrics {
+  color: var(--blue-ink);
+}
+
+.selected-work .project-link,
+.project-details .project-link {
   border-color: var(--lime-ink);
   color: var(--lime-ink);
 }
