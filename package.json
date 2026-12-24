@@ -1,0 +1,14 @@
+{
+  "name": "jaehyeok-lee-portfolio-2026",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check assets/js/site.js && node scripts/verify-portfolio.mjs",
+    "test": "npm run check",
+    "serve": "python3 -m http.server 4173"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

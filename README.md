@@ -4,11 +4,27 @@ Static portfolio site for GitHub Pages or any static host. The site presents
 Jaehyeok Lee through evidence-led engineering case studies across applied
 computer vision, operational data, workflow automation, and backend systems.
 
-## Experience
+[![Live portfolio](https://img.shields.io/badge/Live_Portfolio-eddie000321.github.io-006f9c?style=for-the-badge)](https://eddie000321.github.io/)
 
-- Editorial engineering-journal design with a signal-to-decision visual system
+## Preview
+
+| Desktop | Mobile |
+| --- | --- |
+| <img src="screenshots/desktop-preview.png" alt="Portfolio desktop view with the signal-to-decision hero" width="760" /> | <img src="screenshots/mobile-preview.png" alt="Portfolio mobile view with stacked navigation and project evidence" width="260" /> |
+
+### Sanitized operations demo
+
+[![Watch the sanitized operations dashboard demo](https://img.youtube.com/vi/Qcq_9weiisU/hqdefault.jpg)](https://youtu.be/Qcq_9weiisU)
+
+The video uses a public-safe demonstration surface. Private schedules, ticket
+text, names, internal URLs, and operational identifiers are excluded.
+
+## Design and functionality
+
+- All-light technical editorial design with mineral-white surfaces, pale sage and ice-blue section bands, and restrained olive/blue accents
+- Signal-to-decision visual system carried through section transitions and evidence figures
 - Four evidence-led selected-work stories with explicit decisions and boundaries
-- Searchable, filterable archive containing 26 public-safe project summaries
+- Searchable, filterable archive containing 27 deliberately selected, public-safe project summaries
 - Dense responsive project rows that expand into implementation evidence
 - Six capability groups, experience timeline, resume, and contact links
 - Keyboard focus treatment, reduced-motion support, and mobile navigation
@@ -23,6 +39,9 @@ computer vision, operational data, workflow automation, and backend systems.
 |   |-- icons/favicon.svg
 |   |-- resume/Jaehyeok_Lee_Resume.pdf
 |   `-- js/site.js
+|-- screenshots/
+|   |-- desktop-preview.png
+|   `-- mobile-preview.png
 `-- portfolio-website-strategy-2026.md
 ```
 
@@ -41,6 +60,19 @@ Then open:
 ```text
 http://localhost:4173
 ```
+
+## Pre-deploy verification
+
+Run the dependency-free preflight before publishing:
+
+```bash
+npm test
+```
+
+It checks JavaScript syntax, 27 unique project cards, four featured cases,
+project-group references, excluded/private project titles, local assets,
+internal anchors, HTTPS project links, opener isolation, machine-specific
+paths, and credential-shaped literals.
 
 ## GitHub Pages
 
